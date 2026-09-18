@@ -3,19 +3,19 @@
    ========================================================================== */
 
 :root {
-  --color-bg: #fbfaf7;
-  --color-ink: #142433;
-  --color-navy: #16324f;
-  --color-navy-deep: #0f2338;
-  --color-accent: #b9862e;
-  --color-accent-deep: #96691f;
-  --color-muted: #5b6672;
-  --color-line: #dcdcd2;
-  --color-tint: #eef1ec;
+  --color-bg: #fbfaf6;
+  --color-ink: #17171a;
+  --color-black: #0b0b0c;
+  --color-black-soft: #17171a;
+  --color-gold: #c8a230;
+  --color-gold-deep: #a3821f;
+  --color-muted: #5c5c58;
+  --color-line: #e2ddd0;
+  --color-tint: #f3f0e8;
   --color-white: #ffffff;
 
-  --font-serif: "Spectral", Georgia, "Times New Roman", serif;
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --max-width: 1120px;
 }
@@ -43,7 +43,7 @@ h1, h2, h3 {
   font-weight: 600;
   line-height: 1.15;
   margin: 0 0 0.5em;
-  color: var(--color-navy-deep);
+  color: var(--color-black);
 }
 
 h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 500; }
@@ -64,7 +64,7 @@ p { margin: 0 0 1em; color: var(--color-ink); }
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.05rem;
-  color: var(--color-accent-deep);
+  color: var(--color-gold-deep);
   margin: 0 0 0.75rem;
 }
 
@@ -82,23 +82,23 @@ p { margin: 0 0 1em; color: var(--color-ink); }
 }
 
 .btn-primary {
-  background: var(--color-navy);
+  background: var(--color-black);
   color: var(--color-white);
 }
-.btn-primary:hover { background: var(--color-navy-deep); }
+.btn-primary:hover { background: var(--color-black-soft); }
 
 .btn-accent {
-  background: var(--color-accent);
-  color: var(--color-white);
+  background: var(--color-gold);
+  color: var(--color-black);
 }
-.btn-accent:hover { background: var(--color-accent-deep); }
+.btn-accent:hover { background: var(--color-gold-deep); color: var(--color-black); }
 
 .btn-outline {
   background: transparent;
-  color: var(--color-navy);
-  border-color: var(--color-navy);
+  color: var(--color-black);
+  border-color: var(--color-black);
 }
-.btn-outline:hover { background: var(--color-navy); color: var(--color-white); }
+.btn-outline:hover { background: var(--color-black); color: var(--color-white); }
 
 .btn-small { padding: 0.5rem 1.1rem; font-size: 0.85rem; }
 
@@ -108,43 +108,44 @@ p { margin: 0 0 1em; color: var(--color-ink); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 1.5rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 1.25rem 2.5rem;
   position: relative;
+  background: var(--color-black);
 }
 
 .logo {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 600;
-  color: var(--color-navy-deep);
+  color: var(--color-gold);
   letter-spacing: 0.01em;
 }
 .logo span {
   font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  color: var(--color-muted);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--color-white);
   display: block;
-  margin-top: 0.1rem;
+  margin-top: 0.15rem;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 2.25rem;
 }
 
 .site-nav a:not(.btn) {
   font-size: 0.95rem;
-  color: var(--color-ink);
+  color: var(--color-white);
   border-bottom: 1px solid transparent;
   padding-bottom: 2px;
 }
-.site-nav a:not(.btn):hover { border-bottom-color: var(--color-accent); }
-.site-nav a.is-active { color: var(--color-navy); font-weight: 600; }
+.site-nav a:not(.btn):hover { border-bottom-color: var(--color-gold); }
+.site-nav a.is-active { color: var(--color-gold); font-weight: 600; }
 
 .nav-toggle {
   display: none;
@@ -152,7 +153,7 @@ p { margin: 0 0 1em; color: var(--color-ink); }
   border: none;
   font-size: 1.5rem;
   cursor: pointer;
-  color: var(--color-navy-deep);
+  color: var(--color-white);
 }
 
 /* -------------------- Hero -------------------- */
@@ -206,42 +207,98 @@ section { padding: 4.5rem 0; }
 .pillar h3 { margin-bottom: 0.6rem; }
 .pillar p { color: var(--color-muted); margin-bottom: 0; }
 
-/* Service blocks — one visible block per offer, premium editorial style */
+/* Service cards — premium editorial cards: media / tag / title / desc / CTA */
 
-.service-blocks {
+.service-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 2.75rem 2.5rem;
-  border-top: 1px solid var(--color-line);
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.75rem 2.25rem;
+}
+
+.service-card { display: flex; flex-direction: column; }
+
+.card-media {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--color-line);
+  background: var(--color-white);
+  margin-bottom: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.card-media svg { width: 58%; height: 58%; color: var(--color-black); }
+
+.service-card--featured .card-media { border-color: var(--color-gold); border-width: 1.5px; }
+
+.card-badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  background: var(--color-gold);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.3rem 0.6rem;
+}
+
+.card-tag {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-gold-deep);
+  margin-bottom: 0.4rem;
+}
+
+.service-card h3 { margin-bottom: 0.55rem; }
+.service-card p { color: var(--color-muted); font-size: 0.96rem; margin-bottom: 1.1rem; }
+
+.card-cta {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-black);
+  border-bottom: 1px solid var(--color-black);
+  padding-bottom: 2px;
+  align-self: flex-start;
+}
+.card-cta:hover { color: var(--color-gold-deep); border-color: var(--color-gold-deep); }
+
+/* Stats section — black background, gold figures */
+
+.stats-section {
+  background: var(--color-black);
+  color: var(--color-white);
+  padding: 4.5rem 0;
+}
+.stats-section .section-head p.eyebrow { color: var(--color-gold); }
+.stats-section .section-head h2 { color: var(--color-white); }
+.stats-section .section-head blockquote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #b9b6ac;
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2.5rem;
+  border-top: 1px solid #2b2b2b;
   padding-top: 2.75rem;
 }
 
-.service-block .block-icon {
-  width: 38px;
-  height: 38px;
-  color: var(--color-navy);
-  margin-bottom: 1.1rem;
-}
-
-.service-block .block-tag {
+.stat .stat-number {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 0.9rem;
-  color: var(--color-accent-deep);
-  margin-bottom: 0.35rem;
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  color: var(--color-gold);
+  line-height: 1;
+  margin-bottom: 0.6rem;
 }
-
-.service-block h3 { margin-bottom: 0.5rem; }
-.service-block p { color: var(--color-muted); font-size: 0.95rem; margin-bottom: 0.9rem; }
-
-.block-link {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-navy);
-  border-bottom: 1px solid var(--color-navy);
-  padding-bottom: 1px;
-}
-.block-link:hover { color: var(--color-accent-deep); border-color: var(--color-accent-deep); }
+.stat p { color: #cfcdc5; margin: 0; font-size: 0.95rem; max-width: 30ch; }
 
 /* Process (numbered — genuine sequence) */
 
@@ -264,7 +321,7 @@ section { padding: 4.5rem 0; }
 .process-num {
   font-family: var(--font-serif);
   font-style: italic;
-  color: var(--color-accent-deep);
+  color: var(--color-gold-deep);
   font-size: 1.1rem;
 }
 
@@ -289,14 +346,14 @@ section { padding: 4.5rem 0; }
   content: "—";
   position: absolute;
   left: 0;
-  color: var(--color-accent);
+  color: var(--color-gold);
 }
 
 /* Closing CTA */
 
 .closing-cta {
   text-align: left;
-  background: var(--color-navy-deep);
+  background: var(--color-black);
   color: var(--color-white);
   padding: 4rem 0;
 }
@@ -312,7 +369,7 @@ section { padding: 4.5rem 0; }
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.15rem;
-  color: var(--color-accent-deep);
+  color: var(--color-gold-deep);
   margin-bottom: 2rem;
 }
 
@@ -331,7 +388,7 @@ section { padding: 4.5rem 0; }
 .service-price {
   font-family: var(--font-serif);
   font-size: 1.3rem;
-  color: var(--color-navy-deep);
+  color: var(--color-black);
   white-space: nowrap;
 }
 .service-price small {
@@ -393,14 +450,14 @@ form.contact-form { display: flex; flex-direction: column; gap: 1.1rem; }
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-gold);
   outline-offset: 1px;
 }
 
 .contact-details { border-left: 1px solid var(--color-line); padding-left: 3rem; }
 .contact-details h3 { margin-bottom: 0.5rem; }
 .contact-details .contact-line { margin-bottom: 1.5rem; }
-.contact-details .contact-line a { color: var(--color-navy); font-weight: 600; }
+.contact-details .contact-line a { color: var(--color-black); font-weight: 600; }
 
 /* -------------------- Footer -------------------- */
 
@@ -419,7 +476,7 @@ footer {
 .footer-logo {
   font-family: var(--font-serif);
   font-size: 1.15rem;
-  color: var(--color-navy-deep);
+  color: var(--color-black);
   margin-bottom: 0.5rem;
 }
 .footer-tagline { color: var(--color-muted); font-size: 0.9rem; max-width: 32ch; }
@@ -437,7 +494,7 @@ footer {
 }
 
 .footer-legal { display: flex; gap: 1.25rem; }
-.footer-legal a:hover { color: var(--color-navy); }
+.footer-legal a:hover { color: var(--color-black); }
 
 /* -------------------- Responsive -------------------- */
 
@@ -460,12 +517,12 @@ footer {
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--color-bg);
+    background: var(--color-black);
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
-    padding: 1.5rem;
-    border-bottom: 1px solid var(--color-line);
+    padding: 1.5rem 2.5rem;
+    border-bottom: 1px solid var(--color-gold);
     z-index: 20;
   }
   .site-nav.is-open { display: flex; }
