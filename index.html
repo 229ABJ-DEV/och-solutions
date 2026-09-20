@@ -1,246 +1,855 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OCH Solutions — Agence de marketing numérique 360°</title>
-<meta name="description" content="OCH Solutions accompagne les entreprises canadiennes avec la conception de sites web, le marketing numérique et des formations pratiques.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>OCH Solutions — Marketing numérique 360° au Canada</title>
+
+  <meta
+    name="description"
+    content="OCH Solutions accompagne les entreprises canadiennes en conception web, marketing numérique, référencement local, coaching et audit de site."
+  >
+
+  <meta name="theme-color" content="#090909">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
 <header class="site-header">
-  <a href="index.html" class="logo">OCH<span>SOLUTIONS</span></a>
-  <nav class="site-nav" id="site-nav">
-    <a href="index.html" class="is-active">Accueil</a>
-    <a href="services.html">Services</a>
-    <a href="a-propos.html">À propos</a>
-    <a href="contact.html">Contact</a>
-    <a href="contact.html" class="btn btn-accent btn-small">Demander une soumission</a>
-  </nav>
-  <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+  <div class="container header-inner">
+
+    <a href="index.html" class="logo" aria-label="OCH Solutions — Accueil">
+      OCH<span>SOLUTIONS</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+
+      <a href="index.html" class="is-active">Accueil</a>
+
+      <a href="services.html">Services</a>
+
+      <a href="a-propos.html">À propos</a>
+
+      <a href="contact.html">Contact</a>
+
+      <a
+        href="contact.html"
+        class="btn btn-accent btn-small"
+      >
+        Demander une soumission
+      </a>
+
+    </nav>
+
+    <button
+      class="nav-toggle"
+      id="nav-toggle"
+      type="button"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      aria-controls="site-nav"
+    >
+      ☰
+    </button>
+
+  </div>
+
 </header>
+
 
 <main>
 
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">Marketing numérique 360°</p>
-      <h1>Des solutions numériques qui font avancer votre entreprise.</h1>
-      <p class="lead">Conception web, marketing numérique, référencement local et formations pratiques — une seule adresse pour développer votre présence en ligne au Canada.</p>
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero">
+
+  <div class="container hero-grid">
+
+    <div class="hero-content">
+
+      <p class="eyebrow">
+        OCH SOLUTIONS · CANADA
+      </p>
+
+      <h1>
+        Le numérique,
+        <em>avec une vraie stratégie.</em>
+      </h1>
+
+      <p class="hero-subtitle">
+        Nous créons des présences numériques qui ne se contentent
+        pas d'être belles : elles sont pensées pour attirer,
+        convaincre et faire grandir votre entreprise.
+      </p>
+
       <div class="hero-actions">
-        <a href="services.html" class="btn btn-accent">Voir nos services</a>
-        <a href="contact.html" class="btn btn-outline">Nous écrire</a>
-      </div>
-    </div>
-    <div class="hero-graphic" aria-hidden="true">
-      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="200" cy="200" r="150" fill="none" stroke="#e2ddd0" stroke-width="1"/>
-        <line x1="60" y1="300" x2="180" y2="140" stroke="#0b0b0c" stroke-width="2"/>
-        <line x1="180" y1="140" x2="260" y2="220" stroke="#0b0b0c" stroke-width="2"/>
-        <line x1="260" y1="220" x2="340" y2="110" stroke="#0b0b0c" stroke-width="2"/>
-        <circle cx="60" cy="300" r="7" fill="#0b0b0c"/>
-        <circle cx="180" cy="140" r="7" fill="#0b0b0c"/>
-        <circle cx="260" cy="220" r="7" fill="#c8a230"/>
-        <circle cx="340" cy="110" r="9" fill="#c8a230"/>
-        <line x1="90" y1="80" x2="90" y2="140" stroke="#e2ddd0" stroke-width="1"/>
-        <line x1="60" y1="110" x2="120" y2="110" stroke="#e2ddd0" stroke-width="1"/>
-      </svg>
-    </div>
-  </section>
 
-  <section class="section-tint">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Ce que nous faisons</p>
-        <h2>Cinq leviers pour propulser votre présence en ligne.</h2>
-      </div>
-      <div class="service-cards">
+        <a
+          href="services.html"
+          class="btn btn-accent"
+        >
+          Découvrir nos services
+        </a>
 
-        <div class="service-card service-card--web">
-          <div class="card-media">
-            <svg viewBox="0 0 56 56" fill="none" stroke="var(--color-black)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="6" y="12" width="44" height="30" rx="2"/>
-              <line x1="6" y1="20" x2="50" y2="20"/>
-              <circle cx="11" cy="16" r="1" fill="var(--color-black)" stroke="none"/>
-              <circle cx="16" cy="16" r="1" fill="var(--cat-web)" stroke="none"/>
-              <line x1="16" y1="46" x2="40" y2="46"/>
-              <line x1="28" y1="42" x2="28" y2="46"/>
-              <line x1="13" y1="27" x2="30" y2="27"/>
-              <line x1="13" y1="33" x2="24" y2="33"/>
-            </svg>
-          </div>
-          <p class="card-tag">Conception web</p>
-          <h3>Sites &amp; boutiques en ligne</h3>
-          <p>Sites vitrines, sites complets et boutiques en ligne sur mesure — conçus pour convertir, pas seulement pour plaire.</p>
-          <a href="services.html#site-vitrine" class="card-cta">En savoir plus →</a>
+        <a
+          href="contact.html"
+          class="btn btn-outline"
+        >
+          Parlons de votre projet
+        </a>
+
+      </div>
+
+      <div class="hero-signature">
+        <span>Digital.</span>
+        <span>Strategy.</span>
+        <span>Growth.</span>
+      </div>
+
+    </div>
+
+
+    <div class="hero-graphic">
+
+      <div class="hero-orbit hero-orbit-one"></div>
+      <div class="hero-orbit hero-orbit-two"></div>
+
+      <div class="hero-card">
+
+        <span class="hero-card-label">
+          OCH / 360°
+        </span>
+
+        <strong>
+          Votre présence
+          <br>
+          numérique.
+        </strong>
+
+        <span class="hero-card-line"></span>
+
+        <small>
+          Stratégie · Création · Visibilité
+        </small>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     INTRODUCTION
+========================================================= -->
+
+<section class="intro-section">
+
+  <div class="container">
+
+    <div class="section-head">
+
+      <p class="eyebrow">
+        Une approche différente
+      </p>
+
+      <h2>
+        Pas seulement créer.
+        <br>
+        <em>Créer avec intention.</em>
+      </h2>
+
+      <p>
+        Votre site, votre visibilité locale, vos campagnes et votre
+        stratégie numérique doivent travailler ensemble.
+        OCH Solutions réunit ces leviers au même endroit pour vous
+        permettre d'avancer avec une vision claire.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     SERVICES — 5 PILIERS
+========================================================= -->
+
+<section class="services-section">
+
+  <div class="container">
+
+    <div class="section-head section-head-split">
+
+      <div>
+
+        <p class="eyebrow">
+          Ce que nous faisons
+        </p>
+
+        <h2>
+          Cinq leviers.
+          <br>
+          <em>Une seule stratégie.</em>
+        </h2>
+
+      </div>
+
+      <p>
+        Des solutions pensées pour les entreprises qui veulent
+        construire une présence numérique solide, visible et
+        cohérente.
+      </p>
+
+    </div>
+
+
+    <div class="service-cards">
+
+
+      <!-- WEB -->
+
+      <article class="service-card service-web">
+
+        <div class="service-image">
+
+          <img
+            src="image-service-web.jpg"
+            alt="Conception de sites web professionnels"
+            loading="lazy"
+          >
+
+          <span class="service-tag">
+            WEB
+          </span>
+
         </div>
 
-        <div class="service-card service-card--marketing">
-          <div class="card-media">
-            <svg viewBox="0 0 56 56" fill="none" stroke="var(--color-black)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="7,40 21,25 31,34 49,14"/>
-              <polyline points="38,14 49,14 49,25"/>
-              <circle cx="49" cy="14" r="2" fill="var(--cat-marketing)" stroke="none"/>
-            </svg>
-          </div>
-          <p class="card-tag">Marketing numérique</p>
-          <h3>Réseaux sociaux &amp; publicités</h3>
-          <p>Une gestion experte de vos réseaux et de vos campagnes Google, Facebook et TikTok Ads, pensée pour des résultats mesurables.</p>
-          <a href="services.html#marketing-numerique" class="card-cta">En savoir plus →</a>
+        <div class="service-card-content">
+
+          <p class="service-number">
+            01 / CONCEPTION WEB
+          </p>
+
+          <h3>
+            Un site qui
+            <em>travaille</em> pour vous.
+          </h3>
+
+          <p>
+            Site vitrine, site complet, boutique en ligne ou blogue :
+            nous concevons des expériences web sur mesure, pensées
+            pour votre entreprise et vos objectifs.
+          </p>
+
+          <a
+            href="services.html"
+            class="service-link"
+          >
+            En savoir plus →
+          </a>
+
         </div>
 
-        <div class="service-card service-card--seo">
-          <div class="card-media">
-            <span class="card-badge">Service phare</span>
-            <svg viewBox="0 0 56 56" fill="none" stroke="var(--color-black)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M28 50C28 50 45 34.5 45 22A17 17 0 0 0 11 22C11 34.5 28 50 28 50Z"/>
-              <circle cx="28" cy="22" r="6.5" fill="var(--cat-seo)" stroke="var(--color-black)"/>
-            </svg>
-          </div>
-          <p class="card-tag">Visibilité Google</p>
-          <h3>Référencement local</h3>
-          <p>Un bon référencement local (Google Profil d'entreprise My Business) est très important : il vous permet d'être géolocalisé dès la première page de Google et sur Google Maps. Consultez nos experts.</p>
-          <a href="services.html#referencement-local" class="card-cta">En savoir plus →</a>
+      </article>
+
+
+      <!-- MARKETING -->
+
+      <article class="service-card service-marketing">
+
+        <div class="service-image">
+
+          <img
+            src="image-service-marketing.jpg"
+            alt="Marketing numérique et stratégie publicitaire"
+            loading="lazy"
+          >
+
+          <span class="service-tag">
+            MARKETING
+          </span>
+
         </div>
 
-        <div class="service-card service-card--formation">
-          <div class="card-media">
-            <svg viewBox="0 0 56 56" fill="none" stroke="var(--color-black)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M28 14C24 10 15 10 8 11.5V39C15 37.5 24 37.5 28 41.5"/>
-              <path d="M28 14C32 10 41 10 48 11.5V39C41 37.5 32 37.5 28 41.5"/>
-              <line x1="28" y1="14" x2="28" y2="41.5"/>
-              <path d="M40 11.5V22L43 20L46 22V12" fill="var(--cat-formation)" stroke="var(--color-black)"/>
-            </svg>
-          </div>
-          <p class="card-tag">Coaching privé</p>
-          <h3>Formations</h3>
-          <p>Canva, ChatGPT/Gemini et SEO-GEO — devenez autonome sur vos outils numériques, à votre rythme.</p>
-          <a href="services.html#coaching-privé" class="card-cta">En savoir plus →</a>
+        <div class="service-card-content">
+
+          <p class="service-number">
+            02 / MARKETING NUMÉRIQUE
+          </p>
+
+          <h3>
+            Être visible,
+            <em>au bon endroit.</em>
+          </h3>
+
+          <p>
+            Réseaux sociaux, Google Ads, Facebook, Instagram et TikTok :
+            une gestion stratégique de votre présence numérique pour
+            rejoindre les bonnes personnes.
+          </p>
+
+          <a
+            href="services.html"
+            class="service-link"
+          >
+            En savoir plus →
+          </a>
+
         </div>
 
-        <div class="service-card service-card--audit">
-          <div class="card-media">
-            <svg viewBox="0 0 56 56" fill="none" stroke="var(--color-black)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="24" cy="24" r="14"/>
-              <line x1="34" y1="34" x2="48" y2="48"/>
-              <circle cx="19" cy="19" r="1.6" fill="var(--cat-audit)" stroke="none"/>
-            </svg>
-          </div>
-          <p class="card-tag">Point de départ</p>
-          <h3>Audit de site web</h3>
-          <p>Un diagnostic complet de votre site actuel, dès 29 $ — déduit si vous commandez un autre service ensuite.</p>
-          <a href="services.html#audit" class="card-cta">En savoir plus →</a>
+      </article>
+
+
+      <!-- LOCAL SEO -->
+
+      <article class="service-card service-local">
+
+        <div class="service-image">
+
+          <img
+            src="image-service-local.jpg"
+            alt="Référencement local et visibilité Google"
+            loading="lazy"
+          >
+
+          <span class="service-tag">
+            LOCAL
+          </span>
+
         </div>
 
-      </div>
+        <div class="service-card-content">
+
+          <p class="service-number">
+            03 / RÉFÉRENCEMENT LOCAL
+          </p>
+
+          <h3>
+            Être trouvé
+            <em>là où ça compte.</em>
+          </h3>
+
+          <p>
+            Optimisez votre présence sur Google et votre fiche
+            d'établissement pour améliorer votre visibilité auprès
+            des clients qui recherchent réellement vos services.
+          </p>
+
+          <a
+            href="services.html"
+            class="service-link"
+          >
+            En savoir plus →
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- COACHING -->
+
+      <article class="service-card service-coaching">
+
+        <div class="service-image">
+
+          <img
+            src="image-service-coaching.jpg"
+            alt="Coaching numérique personnalisé"
+            loading="lazy"
+          >
+
+          <span class="service-tag">
+            COACHING
+          </span>
+
+        </div>
+
+        <div class="service-card-content">
+
+          <p class="service-number">
+            04 / COACHING PRIVÉ
+          </p>
+
+          <h3>
+            Apprendre.
+            <em>Comprendre. Agir.</em>
+          </h3>
+
+          <p>
+            Canva, ChatGPT, Gemini, SEO et GEO : un accompagnement
+            personnalisé pour vous permettre de mieux maîtriser
+            vos outils numériques.
+          </p>
+
+          <a
+            href="services.html"
+            class="service-link"
+          >
+            En savoir plus →
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- AUDIT -->
+
+      <article class="service-card service-audit">
+
+        <div class="service-image">
+
+          <img
+            src="image-service-audit.jpg"
+            alt="Audit professionnel de site web"
+            loading="lazy"
+          >
+
+          <span class="service-tag">
+            AUDIT
+          </span>
+
+        </div>
+
+        <div class="service-card-content">
+
+          <p class="service-number">
+            05 / AUDIT DE SITE WEB
+          </p>
+
+          <h3>
+            Avant de changer,
+            <em>comprendre.</em>
+          </h3>
+
+          <p>
+            Un regard professionnel sur votre site pour identifier
+            les éléments qui freinent votre visibilité, votre
+            expérience utilisateur et vos résultats.
+          </p>
+
+          <a
+            href="services.html"
+            class="service-link"
+          >
+            En savoir plus →
+          </a>
+
+        </div>
+
+      </article>
+
     </div>
-  </section>
 
-  <section>
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Notre méthode</p>
-        <h2>Comment ça se passe.</h2>
-      </div>
-      <ol class="process-list">
-        <li>
-          <span class="process-num">01</span>
-          <h3>Audit</h3>
-          <p>On évalue votre présence actuelle — site, réseaux, positionnement Google.</p>
-        </li>
-        <li>
-          <span class="process-num">02</span>
-          <h3>Stratégie</h3>
-          <p>On définit ce qui va réellement faire la différence pour votre entreprise.</p>
-        </li>
-        <li>
-          <span class="process-num">03</span>
-          <h3>Exécution</h3>
-          <p>On construit, on lance, on optimise — sans vous laisser gérer la partie technique.</p>
-        </li>
-        <li>
-          <span class="process-num">04</span>
-          <h3>Suivi</h3>
-          <p>On reste à vos côtés pour ajuster la stratégie et faire grandir les résultats.</p>
-        </li>
-      </ol>
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     EXPERTISE / CHIFFRES
+========================================================= -->
+
+<section class="stats-section">
+
+  <div class="container">
+
+    <div class="section-head">
+
+      <p class="eyebrow">
+        OCH Solutions, en chiffres
+      </p>
+
+      <h2>
+        Une expertise
+        <em>construite sur le terrain.</em>
+      </h2>
+
+      <blockquote>
+        « La connaissance s'acquiert par l'expérience,
+        tout le reste n'est que de l'information. »
+      </blockquote>
+
     </div>
-  </section>
 
-  <section class="section-tint">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Pourquoi OCH Solutions</p>
-        <h2>Ce qui nous distingue.</h2>
-      </div>
-      <ul class="reasons">
-        <li>Un seul interlocuteur, du premier audit jusqu'au lancement.</li>
-        <li>Des forfaits clairs et fixes — aucune surprise sur la facture.</li>
-        <li>Une expertise tournée vers les résultats mesurables, pas les promesses vagues.</li>
-        <li>Paiement sécurisé par carte, directement sur le site.</li>
-      </ul>
-    </div>
-  </section>
 
-  <section class="stats-section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">OCH Solutions, en chiffres</p>
-        <h2>Une expertise construite sur le terrain.</h2>
-        <blockquote>« La connaissance s'acquiert par l'expérience, tout le reste n'est que de l'information. » — Albert Einstein</blockquote>
-      </div>
-      <div class="stats-grid">
-        <div class="stat">
-          <div class="stat-number">+30 ans</div>
-          <p>d'expérience professionnelle de notre fondatrice dans le web marketing et le référencement local, avant même la création d'OCH Solutions.</p>
+    <div class="stats-grid">
+
+      <div class="stat">
+
+        <div class="stat-number">
+          +30 ans
         </div>
-        <div class="stat">
-          <div class="stat-number">+9 500</div>
-          <p>sites web et boutiques en ligne développés au fil de sa carrière, tous secteurs confondus.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="closing-cta">
-    <div class="container">
-      <h2>Prête à faire le premier pas ?</h2>
-      <p>Consultez nos services et forfaits, ou écrivez-nous directement pour discuter de votre projet.</p>
-      <div class="hero-actions">
-        <a href="services.html" class="btn btn-accent">Voir les services</a>
-        <a href="contact.html" class="btn" style="border:1px solid #fff; color:#fff;">Nous écrire</a>
+        <p>
+          d'expérience professionnelle de notre fondatrice dans
+          le web marketing et le référencement local, avant même
+          la création d'OCH Solutions.
+        </p>
+
       </div>
+
+
+      <div class="stat">
+
+        <div class="stat-number">
+          +9 500
+        </div>
+
+        <p>
+          sites web et boutiques en ligne développés au fil
+          de sa carrière, tous secteurs confondus.
+        </p>
+
+      </div>
+
+
+      <div class="stat">
+
+        <div class="stat-number">
+          360°
+        </div>
+
+        <p>
+          Une vision globale qui réunit création, visibilité,
+          stratégie et accompagnement.
+        </p>
+
+      </div>
+
     </div>
-  </section>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     PROCESS
+========================================================= -->
+
+<section class="process-section section-tint">
+
+  <div class="container">
+
+    <div class="section-head">
+
+      <p class="eyebrow">
+        Notre façon de travailler
+      </p>
+
+      <h2>
+        Simple dans le processus.
+        <br>
+        <em>Sérieux dans les résultats.</em>
+      </h2>
+
+    </div>
+
+
+    <ol class="process-list">
+
+      <li>
+
+        <span class="process-num">
+          01
+        </span>
+
+        <div>
+
+          <h3>
+            On écoute
+          </h3>
+
+          <p>
+            Vos objectifs, votre réalité et vos priorités passent
+            avant les solutions toutes faites.
+          </p>
+
+        </div>
+
+      </li>
+
+
+      <li>
+
+        <span class="process-num">
+          02
+        </span>
+
+        <div>
+
+          <h3>
+            On analyse
+          </h3>
+
+          <p>
+            Nous identifions les opportunités et les éléments
+            qui méritent réellement votre attention.
+          </p>
+
+        </div>
+
+      </li>
+
+
+      <li>
+
+        <span class="process-num">
+          03
+        </span>
+
+        <div>
+
+          <h3>
+            On construit
+          </h3>
+
+          <p>
+            Nous mettons en place une solution claire, cohérente
+            et adaptée à votre entreprise.
+          </p>
+
+        </div>
+
+      </li>
+
+
+      <li>
+
+        <span class="process-num">
+          04
+        </span>
+
+        <div>
+
+          <h3>
+            On fait évoluer
+          </h3>
+
+          <p>
+            Parce qu'une présence numérique n'est jamais vraiment
+            terminée : elle doit évoluer avec votre entreprise.
+          </p>
+
+        </div>
+
+      </li>
+
+    </ol>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     WHY OCH
+========================================================= -->
+
+<section class="reasons-section">
+
+  <div class="container">
+
+    <div class="section-head section-head-split">
+
+      <div>
+
+        <p class="eyebrow">
+          Pourquoi OCH Solutions
+        </p>
+
+        <h2>
+          Une approche
+          <em>humaine et stratégique.</em>
+        </h2>
+
+      </div>
+
+      <p>
+        Parce qu'une entreprise n'a pas besoin de dix fournisseurs
+        différents pour faire avancer son numérique.
+      </p>
+
+    </div>
+
+
+    <ul class="reasons">
+
+      <li>
+        <strong>01</strong>
+        <span>
+          Un seul interlocuteur, du premier audit jusqu'au lancement.
+        </span>
+      </li>
+
+      <li>
+        <strong>02</strong>
+        <span>
+          Des forfaits clairs et fixes — aucune surprise sur la facture.
+        </span>
+      </li>
+
+      <li>
+        <strong>03</strong>
+        <span>
+          Des solutions pensées autour de vos objectifs, pas autour
+          d'un modèle préfabriqué.
+        </span>
+      </li>
+
+      <li>
+        <strong>04</strong>
+        <span>
+          Une approche orientée vers des résultats mesurables et
+          une présence numérique cohérente.
+        </span>
+      </li>
+
+    </ul>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     FINAL CTA
+========================================================= -->
+
+<section class="closing-cta">
+
+  <div class="container">
+
+    <p class="eyebrow">
+      Votre prochain mouvement
+    </p>
+
+    <h2>
+      Votre présence numérique
+      <br>
+      peut faire <em>beaucoup plus.</em>
+    </h2>
+
+    <p>
+      Découvrez les services OCH Solutions ou écrivez-nous pour
+      discuter de votre projet.
+    </p>
+
+    <div class="hero-actions">
+
+      <a
+        href="services.html"
+        class="btn btn-accent"
+      >
+        Voir les services
+      </a>
+
+      <a
+        href="contact.html"
+        class="btn btn-light"
+      >
+        Nous écrire
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
 
 </main>
 
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
 <footer>
+
   <div class="container footer-inner">
+
     <div>
-      <div class="footer-logo">OCH Solutions</div>
-      <p class="footer-tagline">Agence de marketing numérique 360° — au service des entreprises canadiennes.</p>
+
+      <div class="footer-logo">
+        OCH Solutions
+      </div>
+
+      <p class="footer-tagline">
+        Agence de marketing numérique 360° —
+        au service des entreprises canadiennes.
+      </p>
+
     </div>
+
+
     <div class="footer-links">
-      <a href="mailto:contact@ochsolutions.com">contact@ochsolutions.com</a>
-      <a href="contact.html">Nous écrire</a>
+
+      <a href="mailto:contact@ochsolutions.com">
+        contact@ochsolutions.com
+      </a>
+
+      <a href="contact.html">
+        Nous écrire
+      </a>
+
     </div>
+
   </div>
+
+
   <div class="container">
+
     <p class="footer-copy">
-      <span>© 2026 OCH Solutions. Tous droits réservés.</span>
-      <span class="footer-legal">
-        <a href="confidentialite.html">Politique de confidentialité</a>
-        <a href="cookies.html">Politique de cookies</a>
+
+      <span>
+        © 2026 OCH Solutions. Tous droits réservés.
       </span>
+
+      <span class="footer-legal">
+
+        <a href="confidentialite.html">
+          Politique de confidentialité
+        </a>
+
+        <a href="cookies.html">
+          Politique de cookies
+        </a>
+
+      </span>
+
     </p>
+
   </div>
+
 </footer>
 
+
 <script src="script.js"></script>
+
 </body>
 </html>
