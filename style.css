@@ -1747,3 +1747,29 @@ footer {
     transform: none;
   }
 }
+
+
+.stats-visual {
+  width: 100%;
+  margin-bottom: 70px;
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.stats-visual img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .stats-visual {
+    margin-bottom: 45px;
+    border-radius: 20px;
+  }
+
+  .stats-visual img {
+    height: 280px;
+  }
+}
