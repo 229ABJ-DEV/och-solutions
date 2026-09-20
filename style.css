@@ -1689,3 +1689,63 @@ footer {
   }
 
 }
+
+/* =========================================================
+   INTRO VISUAL — APPROCHE HUMAINE ET STRATÉGIQUE
+   ========================================================= */
+
+.intro-visual {
+  margin-top: 55px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  position: relative;
+  background: #111;
+}
+
+.intro-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 9, 8, 0.08),
+      rgba(8, 9, 8, 0)
+    );
+  pointer-events: none;
+}
+
+.intro-visual img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s ease;
+}
+
+.intro-visual:hover img {
+  transform: scale(1.025);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .intro-visual {
+    margin-top: 38px;
+    border-radius: 20px;
+  }
+
+  .intro-visual img {
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-visual img {
+    transition: none;
+  }
+
+  .intro-visual:hover img {
+    transform: none;
+  }
+}
