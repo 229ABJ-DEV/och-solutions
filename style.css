@@ -144,8 +144,8 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--serif);
-  font-weight: 500;
-  letter-spacing: -.035em;
+  font-weight: var(--serif-weight);
+  letter-spacing: -.045em;
   line-height: .98;
 }
 
