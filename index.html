@@ -39,8 +39,10 @@
 <main>
 
 <!-- ===================== HERO ===================== -->
-<section style="min-height:100vh; display:flex; flex-direction:column; justify-content:center; position:relative; padding-top:120px; padding-bottom:80px;">
+<section style="min-height:100vh; display:flex; flex-direction:column; justify-content:center; position:relative; padding-top:120px; padding-bottom:80px; overflow:hidden;">
+  <img src="images/hero-accueil.png" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.4; z-index:0;">
   <div style="position:absolute; inset:0; z-index:0; background:
+      linear-gradient(180deg, rgba(7,8,7,0.35) 0%, rgba(7,8,7,0.75) 100%),
       radial-gradient(ellipse 60% 50% at 82% 20%, rgba(199,164,90,0.14), transparent 60%),
       radial-gradient(ellipse 50% 40% at 15% 85%, rgba(199,164,90,0.08), transparent 60%);
       pointer-events:none;"></div>
@@ -67,10 +69,9 @@
       <p style="max-width:52ch; font-size:17px;">Chez OCH Solutions, chaque projet part d'une question simple : qu'est-ce qui fera réellement avancer votre entreprise ? Nous combinons stratégie, design, technologie et visibilité dans un accompagnement cohérent — pensé pour durer, pas seulement pour impressionner à court terme.</p>
       <a href="about.html" class="btn btn-ligne" style="margin-top:34px;">En savoir plus sur nous <span class="fleche">→</span></a>
     </div>
-    <div class="reveal" style="transition-delay:.1s; aspect-ratio:4/5; border-radius:4px; overflow:hidden; background:
-        linear-gradient(155deg, #1a1c19 0%, #0a0b0a 55%, #070807 100%);
-        border:1px solid var(--ligne); position:relative;">
-      <div style="position:absolute; inset:0; background: radial-gradient(circle at 30% 20%, rgba(199,164,90,0.22), transparent 55%);"></div>
+    <div class="reveal" style="transition-delay:.1s; aspect-ratio:4/5; border-radius:4px; overflow:hidden; border:1px solid var(--ligne); position:relative;">
+      <img src="images/intro-approche.png" alt="Équipe OCH Solutions au travail" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+      <div style="position:absolute; inset:0; background: radial-gradient(circle at 30% 20%, rgba(199,164,90,0.18), transparent 55%), linear-gradient(0deg, rgba(7,8,7,0.85) 0%, rgba(7,8,7,0) 45%);"></div>
       <div style="position:absolute; left:32px; bottom:32px; right:32px;">
         <p class="chiffre" style="font-size:clamp(30px,4vw,44px);">Stratégie<br>+ Design<br>+ Technologie</p>
       </div>
@@ -89,6 +90,7 @@
     <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:2px; background:var(--ligne);">
 
       <a href="services/conception-web.html" class="carte-service reveal" style="--service-color:var(--web); grid-column: span 2; background:var(--noir);">
+        <img src="images/service-conception-web.png" alt="" style="width:100%; height:170px; object-fit:cover; border-radius:3px; margin-bottom:24px;">
         <div class="pastille"></div>
         <h3>Conception web</h3>
         <p style="margin-top:14px;">Sites vitrines, sites complets et boutiques en ligne pensés pour convertir vos visiteurs en clients.</p>
@@ -96,6 +98,7 @@
       </a>
 
       <a href="services/marketing-numerique.html" class="carte-service reveal" style="--service-color:var(--marketing); background:var(--noir);">
+        <img src="images/service-marketing-numerique.png" alt="" style="width:100%; height:170px; object-fit:cover; border-radius:3px; margin-bottom:24px;">
         <div class="pastille"></div>
         <h3>Marketing numérique</h3>
         <p style="margin-top:14px;">Réseaux sociaux, Google Ads et campagnes optimisées pour générer des résultats mesurables.</p>
@@ -103,6 +106,7 @@
       </a>
 
       <a href="services/referencement-local.html" class="carte-service reveal" style="--service-color:var(--seo); background:var(--noir);">
+        <img src="images/service-referencement-local.png" alt="" style="width:100%; height:170px; object-fit:cover; border-radius:3px; margin-bottom:24px;">
         <div class="pastille"></div>
         <h3>Référencement local</h3>
         <p style="margin-top:14px;">Une visibilité forte auprès de votre clientèle, directement là où elle vous cherche.</p>
@@ -110,6 +114,7 @@
       </a>
 
       <a href="services/coaching-prive.html" class="carte-service reveal" style="--service-color:var(--coaching); grid-column: span 2; background:var(--noir);">
+        <img src="images/service-coaching-prive.png" alt="" style="width:100%; height:170px; object-fit:cover; border-radius:3px; margin-bottom:24px;">
         <div class="pastille"></div>
         <h3>Coaching privé</h3>
         <p style="margin-top:14px;">Un accompagnement pratique et personnalisé sur Canva, l'IA et le référencement, pour gagner en autonomie.</p>
@@ -117,6 +122,7 @@
       </a>
 
       <a href="services/audit.html" class="carte-service reveal" style="--service-color:var(--audit); background:var(--noir);">
+        <img src="images/service-audit.png" alt="" style="width:100%; height:170px; object-fit:cover; border-radius:3px; margin-bottom:24px;">
         <div class="pastille"></div>
         <h3>Audit de site web</h3>
         <p style="margin-top:14px;">Un regard professionnel et honnête sur votre présence numérique actuelle.</p>
@@ -129,6 +135,7 @@
 
 <!-- ===================== CHIFFRES ===================== -->
 <section class="section" style="position:relative; border-top:1px solid var(--ligne); overflow:hidden;">
+  <img src="images/chiffres-fond.png" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.3;">
   <div style="position:absolute; inset:0; background:
       linear-gradient(180deg, transparent 0%, var(--noir) 85%),
       radial-gradient(ellipse 70% 60% at 50% 0%, rgba(199,164,90,0.1), transparent 65%);
@@ -189,9 +196,8 @@
 <!-- ===================== POURQUOI OCH ===================== -->
 <section class="section" style="position:relative; border-top:1px solid var(--ligne); background:var(--noir-soft);">
   <div class="wrap" style="display:grid; grid-template-columns:0.85fr 1fr; gap:80px; align-items:center;">
-    <div class="reveal" style="aspect-ratio:1/1; border-radius:4px; background:
-        linear-gradient(200deg,#171913 0%, #070807 70%);
-        border:1px solid var(--ligne); position:relative; overflow:hidden;">
+    <div class="reveal" style="aspect-ratio:1/1; border-radius:4px; border:1px solid var(--ligne); position:relative; overflow:hidden;">
+      <img src="images/pourquoi-och.png" alt="Détail de l'approche OCH Solutions" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
       <div style="position:absolute; inset:0; background: radial-gradient(circle at 75% 75%, rgba(199,164,90,0.18), transparent 55%);"></div>
     </div>
     <div class="reveal" style="transition-delay:.1s;">
