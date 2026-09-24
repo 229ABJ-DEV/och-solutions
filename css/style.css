@@ -202,21 +202,23 @@ p.lead { font-size: clamp(19px, 2vw, 24px); color: var(--ivoire); line-height: 1
 
 .burger {
   display: none;
-  width: 26px; height: 18px;
+  width: 44px; height: 44px;
   position: relative;
   z-index: 200;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 .burger span {
-  position: absolute; left: 0; right: 0; height: 1.5px;
+  position: absolute; left: 9px; right: 9px; height: 1.5px;
   background: var(--ivoire);
   transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), top .35s var(--ease);
 }
-.burger span:nth-child(1) { top: 0; }
-.burger span:nth-child(2) { top: 8px; }
-.burger span:nth-child(3) { top: 16px; }
-.burger.ouvert span:nth-child(1) { top: 8px; transform: rotate(45deg); }
+.burger span:nth-child(1) { top: 15px; }
+.burger span:nth-child(2) { top: 22px; }
+.burger span:nth-child(3) { top: 29px; }
+.burger.ouvert span:nth-child(1) { top: 22px; transform: rotate(45deg); }
 .burger.ouvert span:nth-child(2) { opacity: 0; }
-.burger.ouvert span:nth-child(3) { top: 8px; transform: rotate(-45deg); }
+.burger.ouvert span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
 
 .menu-mobile {
   position: fixed; inset: 0;
@@ -334,7 +336,50 @@ p.lead { font-size: clamp(19px, 2vw, 24px); color: var(--ivoire); line-height: 1
   .burger { display: block; }
   .grille-2 { grid-template-columns: 1fr; gap: 40px; }
   .pied-grille { grid-template-columns: 1fr 1fr; }
+
+  /* Toute grille définie en style inline (hero, cartes de service, comparatifs,
+     chiffres, processus, bénéfices) empile en une seule colonne sur tablette/mobile.
+     C'est la règle qui manquait et qui causait le désordre mobile. */
+  [style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+  [style*="grid-column: span"] {
+    grid-column: span 1 !important;
+  }
+  [style*="align-items:end"] {
+    align-items: flex-start !important;
+  }
+
+  /* Les cartes de service / lignes comparatives (services.html, hubs de catégorie)
+     perdent leur alignement centré une fois empilées : on les repasse à gauche. */
+  a[style*="grid-template-columns"] {
+    align-items: flex-start !important;
+    text-align: left;
+  }
+
+  /* Un peu moins d'espace vide sous l'en-tête sur mobile : le hero n'a plus besoin
+     d'autant de dégagement que sur desktop. */
+  section[style*="padding-top:180px"] { padding-top: 128px !important; }
+  section[style*="padding-top: 180px"] { padding-top: 128px !important; }
+  section[style*="padding-top:200px"] { padding-top: 128px !important; }
+
+  /* La hero pleine hauteur de l'accueil : sur mobile, min-height:100vh + tout le
+     padding empilait un premier écran démesurément long. On repasse en hauteur libre. */
+  main > section[style*="min-height:100vh"] {
+    min-height: auto !important;
+    padding-top: 128px !important;
+  }
+
+  /* Les réponses FAQ peuvent prendre plus de lignes sur petit écran : on laisse
+     davantage de place pour éviter qu'un texte long soit coupé. */
+  .faq-item.ouvert .faq-reponse { max-height: 700px; }
+
+  h1 { line-height: 1.06; }
+  .wrap { padding-left: 22px; padding-right: 22px; }
 }
+
 @media (max-width: 620px) {
   .pied-grille { grid-template-columns: 1fr; }
+  .menu-mobile a { font-size: 32px; }
+  .chiffre { font-size: clamp(40px, 13vw, 64px); }
 }
