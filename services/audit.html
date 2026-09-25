@@ -43,7 +43,7 @@
     <div class="reveal" style="transition-delay:.15s; border:1px solid var(--ligne); border-radius:4px; padding:36px; background:var(--noir-soft);">
       <p class="chiffre" style="font-size:56px; color:var(--audit);">29 $<span style="font-size:24px; color:var(--texte-doux);"> CAD</span></p>
       <p style="margin-top:14px; font-size:14.5px;">Montant intégralement déductible d'un futur achat de service.</p>
-      <div id="chariow-audit-hero" data-product-id="prd_qz67t7pf"
+      <div id="chariow-widget" data-product-id="prd_qz67t7pf"
           data-store-domain="ijuxnqis.mychariow.co"
           data-style="tap"
           data-border-style="rounded"
@@ -55,8 +55,6 @@
           style="margin-top:26px;"></div>
       <script>
       (function() {
-        if (window.__chariowLoaded) return;
-        window.__chariowLoaded = true;
         var script = document.createElement('script');
         script.src = 'https://js.chariowcdn.com/v1/widget.min.js';
         script.async = true;
@@ -149,15 +147,7 @@
   <div class="wrap">
     <h2 class="reveal" style="max-width:16ch; margin:0 auto 36px;">Prêt à savoir où vous en êtes vraiment ?</h2>
     <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
-      <div id="chariow-audit-final" data-product-id="prd_qz67t7pf"
-          data-store-domain="ijuxnqis.mychariow.co"
-          data-style="tap"
-          data-border-style="rounded"
-          data-cta-width="md"
-          data-cta-animation="none"
-          data-locale="fr"
-          data-background-color="#C7A45A"
-          data-custom-cta-text="Commander mon audit — 29 $"></div>
+      <a href="#" class="btn btn-or reveal" onclick="var w=document.getElementById('chariow-widget'); if(w){w.click(); w.dispatchEvent(new MouseEvent('click', {bubbles:true})); window.scrollTo({top:0, behavior:'smooth'});} return false;">Commander mon audit — 29 $ <span class="fleche">→</span></a>
       <a href="../contact.html" class="btn btn-ligne reveal" style="transition-delay:.08s;">Poser une question <span class="fleche">→</span></a>
     </div>
   </div>
