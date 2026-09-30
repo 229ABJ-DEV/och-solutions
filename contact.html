@@ -65,7 +65,11 @@
       </div>
     </div>
 
-    <form class="reveal" style="transition-delay:.1s; border:1px solid var(--ligne); border-radius:4px; padding:40px; background:var(--noir-soft);" onsubmit="return false;">
+    <form id="form-contact" class="reveal" style="transition-delay:.1s; border:1px solid var(--ligne); border-radius:4px; padding:40px; background:var(--noir-soft);">
+      <input type="hidden" name="access_key" value="5744877c-530a-4a67-a20e-153497c07c02">
+      <input type="hidden" name="subject" value="Nouvelle demande de projet — och-solutions.com">
+      <input type="hidden" name="from_name" value="Formulaire OCH Solutions">
+      <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
       <div class="champ">
         <label for="nom">Nom</label>
         <input type="text" id="nom" name="nom" required>
@@ -106,11 +110,129 @@
         <label for="message">Message</label>
         <textarea id="message" name="message" required></textarea>
       </div>
-      <button type="submit" class="btn btn-or" style="width:100%; justify-content:center;">Envoyer ma demande <span class="fleche">→</span></button>
+      <button type="submit" id="btn-envoyer" class="btn btn-or" style="width:100%; justify-content:center;">Envoyer ma demande <span class="fleche">→</span></button>
+      <p id="form-statut" style="margin-top:16px; font-size:14px; text-align:center; display:none;"></p>
     </form>
+
+    <!-- Panneau de succès — masqué par défaut, remplace le formulaire après un envoi réussi -->
+    <div id="form-succes" class="reveal" style="display:none; transition-delay:.1s; border:1px solid var(--ligne); border-radius:4px; padding:56px 40px; background:var(--noir-soft); text-align:center;">
+      <div style="width:64px; height:64px; margin:0 auto 28px; border-radius:50%; border:1.5px solid var(--or); display:flex; align-items:center; justify-content:center;">
+        <svg width="26" height="20" viewBox="0 0 26 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 10.5L9.5 18L24 2" stroke="#C7A45A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3 style="font-size:26px;">Demande envoyée avec succès</h3>
+      <p style="margin:16px auto 0; max-width:38ch;">Merci, nous avons bien reçu votre demande. Notre équipe vous répondra rapidement.</p>
+      <button type="button" id="btn-nouvelle-demande" class="btn btn-ligne" style="margin-top:32px;">Envoyer une autre demande</button>
+    </div>
   </div>
 </section>
 </main>
+
+<canvas id="confetti-canvas" style="position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:500; display:none;"></canvas>
+
+<script>
+(function() {
+  var form = document.getElementById('form-contact');
+  var btn = document.getElementById('btn-envoyer');
+  var statut = document.getElementById('form-statut');
+  var succes = document.getElementById('form-succes');
+  var btnNouvelle = document.getElementById('btn-nouvelle-demande');
+
+  function lancerConfettis() {
+    var canvas = document.getElementById('confetti-canvas');
+    var ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    canvas.style.display = 'block';
+
+    var couleurs = ['#C7A45A', '#F5F1E8', '#8669C9'];
+    var particules = [];
+    for (var i = 0; i < 90; i++) {
+      particules.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.5,
+        taille: 4 + Math.random() * 5,
+        vitesseY: 2 + Math.random() * 2.5,
+        derive: (Math.random() - 0.5) * 1.6,
+        rotation: Math.random() * 360,
+        vitesseRotation: (Math.random() - 0.5) * 8,
+        couleur: couleurs[Math.floor(Math.random() * couleurs.length)],
+        opacite: 0.7 + Math.random() * 0.3
+      });
+    }
+
+    var debut = performance.now();
+    var duree = 2600;
+
+    function animer(t) {
+      var ecoule = t - debut;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particules.forEach(function (p) {
+        p.y += p.vitesseY;
+        p.x += p.derive;
+        p.rotation += p.vitesseRotation;
+        ctx.save();
+        ctx.globalAlpha = p.opacite * Math.max(0, 1 - ecoule / duree);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.couleur;
+        ctx.fillRect(-p.taille / 2, -p.taille / 4, p.taille, p.taille / 2);
+        ctx.restore();
+      });
+      if (ecoule < duree) {
+        requestAnimationFrame(animer);
+      } else {
+        canvas.style.display = 'none';
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    requestAnimationFrame(animer);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    btn.disabled = true;
+    var texteOriginal = btn.innerHTML;
+    btn.innerHTML = 'Envoi en cours…';
+    statut.style.display = 'none';
+
+    var data = new FormData(form);
+
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: data
+    })
+    .then(function (res) { return res.json(); })
+    .then(function (result) {
+      if (result.success) {
+        form.reset();
+        btn.innerHTML = texteOriginal;
+        btn.disabled = false;
+        form.style.display = 'none';
+        succes.style.display = 'block';
+        lancerConfettis();
+      } else {
+        throw new Error(result.message || 'Erreur inconnue');
+      }
+    })
+    .catch(function () {
+      statut.textContent = "Une erreur est survenue. Vous pouvez aussi nous écrire directement à contact@och-solutions.com.";
+      statut.style.color = '#E56D52';
+      statut.style.display = 'block';
+      btn.innerHTML = texteOriginal;
+      btn.disabled = false;
+    });
+  });
+
+  btnNouvelle.addEventListener('click', function () {
+    succes.style.display = 'none';
+    form.style.display = 'block';
+  });
+})();
+
+</script>
 
 <footer class="pied">
   <div class="pied-grille">
