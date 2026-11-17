@@ -1,0 +1,240 @@
+/* ==========================================================================
+   OCH SOLUTIONS — Promo Référencement local
+   Fichier isolé : badges "En promo" + popups cadeau.
+   N'affecte aucune autre page du site.
+   ========================================================================== */
+
+/* ---------- Badge "En promo" (cartes de la page Référencement local) ---------- */
+.promo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 6px 13px 6px 10px;
+  border-radius: 100px;
+  font-family: var(--corps);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--noir);
+  background: linear-gradient(110deg, #C7A45A 0%, #EBD9A4 48%, #C7A45A 100%);
+  background-size: 220% 100%;
+  animation: promoShine 3.4s linear infinite;
+}
+.promo-badge svg { flex-shrink: 0; }
+
+@keyframes promoShine {
+  0%   { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+/* ---------- Fenêtre (overlay) ---------- */
+.promo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.promo-overlay.is-open { opacity: 1; }
+.promo-overlay.is-closing { opacity: 0; transition-duration: 0.2s; }
+
+.promo-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 8, 7, 0.82);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.promo-fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Carte ---------- */
+.promo-card {
+  position: relative;
+  width: min(100%, 520px);
+  margin: auto;
+  padding: 48px 36px 34px;
+  text-align: center;
+  border: 1px solid rgba(199, 164, 90, 0.5);
+  border-radius: 6px;
+  background:
+    radial-gradient(110% 70% at 50% 0%, rgba(199, 164, 90, 0.16), transparent 62%),
+    var(--noir-soft);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7);
+  transform: translateY(24px) scale(0.94);
+  opacity: 0;
+  transition: transform 0.6s var(--ease), opacity 0.5s var(--ease);
+}
+.promo-overlay.is-open .promo-card { transform: translateY(0) scale(1); opacity: 1; }
+.promo-overlay.is-closing .promo-card { transform: translateY(10px) scale(0.97); opacity: 0; transition-duration: 0.2s; }
+
+/* Filet doré en haut de la carte */
+.promo-card::before {
+  content: '';
+  position: absolute;
+  left: 12%; right: 12%; top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--or), transparent);
+}
+
+/* Bouton fermer */
+.promo-close {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  transition: background 0.3s var(--ease);
+}
+.promo-close:hover { background: rgba(245, 241, 232, 0.08); }
+.promo-close span {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 16px; height: 1.5px;
+  background: var(--ivoire);
+}
+.promo-close span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
+.promo-close span:nth-child(2) { transform: translate(-50%, -50%) rotate(-45deg); }
+
+/* ---------- Cadeau ---------- */
+.promo-gift {
+  width: 124px;
+  height: 124px;
+  margin: 0 auto 10px;
+  overflow: visible;
+}
+.promo-gift .lid {
+  transform-box: fill-box;
+  transform-origin: 18% 100%;
+}
+.promo-overlay.is-open .promo-gift .lid {
+  animation: promoLid 1.1s 0.35s var(--ease) both;
+}
+.promo-gift .rays { opacity: 0; transform-origin: 60px 60px; }
+.promo-overlay.is-open .promo-gift .rays { animation: promoRays 1.4s 0.5s ease-out both; }
+.promo-gift .spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+.promo-overlay.is-open .promo-gift .spark { animation: promoTwinkle 2.2s ease-in-out infinite; }
+.promo-gift .spark.s2 { animation-delay: 0.5s; }
+.promo-gift .spark.s3 { animation-delay: 1.1s; }
+.promo-gift .spark.s4 { animation-delay: 1.6s; }
+
+@keyframes promoLid {
+  0%   { transform: translate(0, 0) rotate(0); }
+  45%  { transform: translate(-3px, -20px) rotate(-12deg); }
+  70%  { transform: translate(-2px, -13px) rotate(-8deg); }
+  100% { transform: translate(-2px, -15px) rotate(-9deg); }
+}
+@keyframes promoRays {
+  0%   { opacity: 0; transform: scale(0.6); }
+  40%  { opacity: 0.9; }
+  100% { opacity: 0.45; transform: scale(1); }
+}
+@keyframes promoTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50%      { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Textes ---------- */
+.promo-kicker {
+  font-family: var(--corps);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--or);
+}
+.promo-service {
+  margin-top: 6px;
+  font-family: var(--display);
+  font-size: 17px;
+  color: var(--texte-doux);
+}
+.promo-card h3 {
+  margin-top: 10px;
+  font-size: clamp(26px, 5.4vw, 34px);
+}
+.promo-card .promo-texte {
+  margin: 14px auto 0;
+  max-width: 40ch;
+  font-size: 15.5px;
+}
+
+/* ---------- Bloc prix (popup 449 $) ---------- */
+.promo-card h3.promo-intro-prix {
+  margin-top: 12px;
+  font-size: clamp(20px, 4.4vw, 24px);
+  font-weight: 500;
+}
+.promo-prix {
+  margin-top: 6px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(52px, 13vw, 76px);
+  line-height: 1;
+  color: var(--or);
+}
+.promo-prix small {
+  font-family: var(--corps);
+  font-weight: 700;
+  font-size: 0.26em;
+  letter-spacing: 0.01em;
+  color: var(--texte-doux);
+}
+.promo-ancien {
+  margin-top: 14px;
+  font-size: 16px;
+  color: var(--texte-doux);
+}
+.promo-ancien s {
+  font-family: var(--display);
+  font-size: 1.5em;
+  font-weight: 500;
+  color: var(--texte-tres-doux);
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--marketing);
+}
+.promo-taxes {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--texte-tres-doux);
+}
+
+/* ---------- Boutons ---------- */
+.promo-actions { margin-top: 28px; }
+.promo-actions .btn { width: 100%; justify-content: center; }
+.promo-plus-tard {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--texte-tres-doux);
+  transition: color 0.3s var(--ease);
+}
+.promo-plus-tard:hover { color: var(--ivoire); }
+
+@media (max-width: 520px) {
+  .promo-card { padding: 44px 22px 28px; }
+  .promo-gift { width: 108px; height: 108px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-badge { animation: none; }
+  .promo-gift .lid { animation: none !important; transform: translate(-2px, -15px) rotate(-9deg); }
+  .promo-gift .rays { animation: none !important; opacity: 0.45; }
+  .promo-gift .spark { animation: none !important; opacity: 0.8; }
+}
